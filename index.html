@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>算法实验室 · 互动可视化课件</title>
+<meta name="description" content="机器学习、深度学习与 Python 算法可视化的互动课件平台" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f16'/%3E%3Ccircle cx='11' cy='12' r='3.2' fill='%23ffb454'/%3E%3Ccircle cx='21' cy='20' r='3.2' fill='%234fd1c5'/%3E%3Cpath d='M11 12 L21 20' stroke='%23ffb454' stroke-width='1.6' opacity='.7'/%3E%3C/svg%3E" />
+</head>
+<body>
+<div id="app">
+  <!-- ======= 侧边导航 ======= -->
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="8" r="4.2" class="n"/>
+          <circle cx="8" cy="28" r="4.2" class="n"/>
+          <circle cx="32" cy="28" r="4.2" class="n"/>
+          <path d="M20 12 L11 25 M20 12 L29 25 M13 27 L27 27" class="e"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">算法实验室</div>
+        <div class="brand-sub">INTERACTIVE COURSEWARE</div>
+      </div>
+    </div>
+    <nav id="nav" aria-label="课程导航"></nav>
+    <footer class="side-foot">
+      <span class="kbd">空格</span> 播放/暂停
+      <span class="kbd">→</span> 单步
+      <span class="kbd">R</span> 重置
+    </footer>
+  </aside>
+
+  <!-- ======= 主区域 ======= -->
+  <main id="main">
+    <!-- 首页 -->
+    <div id="view-home" class="view"></div>
+
+    <!-- 实验视图 -->
+    <div id="view-demo" class="view hidden">
+      <header class="demo-head">
+        <div class="crumb" id="crumb"></div>
+        <h1 class="demo-title" id="demo-title"></h1>
+        <div class="demo-tags" id="demo-tags"></div>
+      </header>
+      <div class="demo-body">
+        <section class="stage">
+          <div class="stage-head">
+            <span class="stage-label" id="stage-label">SIMULATION</span>
+            <div class="stage-hint" id="stage-hint"></div>
+          </div>
+          <div id="stage-host" class="stage-host"></div>
+          <div class="control-bar" id="control-bar">
+            <button class="ctl-btn" id="btn-play" title="播放 / 暂停（空格）" aria-label="播放暂停">
+              <svg viewBox="0 0 24 24"><polygon points="7,4 20,12 7,20" class="play-ic"/><rect x="7" y="4" width="4" height="16" class="pause-ic" rx="1"/><rect x="13" y="4" width="4" height="16" class="pause-ic" rx="1"/></svg>
+            </button>
+            <button class="ctl-btn" id="btn-step" title="单步（→）" aria-label="单步">
+              <svg viewBox="0 0 24 24"><rect x="5" y="5" width="4" height="14" rx="1"/><path d="M21 12 L11 19 L11 5 Z"/></svg>
+            </button>
+            <button class="ctl-btn" id="btn-reset" title="重置（R）" aria-label="重置">
+              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.34-5.66"/><polyline points="4 4 4 8 8 8"/></svg>
+            </button>
+            <div class="ctl-sep"></div>
+            <label class="ctl-speed">
+              <span>速度</span>
+              <input type="range" id="speed-range" min="1" max="8" step="1" value="2" />
+              <output id="speed-out">1×</output>
+            </label>
+            <div class="ctl-spacer"></div>
+            <span class="ctl-state" id="ctl-state">就绪</span>
+          </div>
+        </section>
+        <aside class="panel">
+          <div class="panel-block">
+            <div class="panel-title"><span class="tick"></span>参数控制<span class="panel-title-en">PARAMS</span></div>
+            <div id="params"></div>
+            <div class="empty-tip" id="params-empty">本实验无可调参数</div>
+          </div>
+          <div class="panel-block grow">
+            <div class="panel-title"><span class="tick"></span>实时状态<span class="panel-title-en">LIVE</span></div>
+            <div id="readout" class="readout"></div>
+          </div>
+        </aside>
+      </div>
+      <section class="theory" id="theory-panel">
+        <div class="theory-resize-handle" id="theory-resize-handle" title="拖动调整解析区域高度"></div>
+        <div class="theory-tabs">
+          <button class="t-tab active" data-tab="know">知识点解析</button>
+          <button class="t-tab" data-tab="code">Python 代码</button>
+          <button class="t-tab" data-tab="howto">操作指南</button>
+        </div>
+        <div class="theory-body" id="theory-body"></div>
+      </section>
+    </div>
+
+  </main>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

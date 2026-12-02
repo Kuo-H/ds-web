@@ -1,0 +1,34 @@
+# ===== 依赖与缓存 =====
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ===== 本地环境 / IDE =====
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# ===== WorkBuddy 内部数据（含审计、记忆、本地配置，切勿公开） =====
+.workbuddy/
+
+# ===== 密钥 / 环境变量 =====
+.env
+.env.*
+*.local
+secrets.json
+config.local.js
+
+# ===== 构建产物（如有） =====
+dist/
+build/
+*.log
+
+# ===== 系统文件 =====
+Thumbs.db
+ehthumbs.db
+
+# ===== 临时输出文件 =====
+os/outputs/
